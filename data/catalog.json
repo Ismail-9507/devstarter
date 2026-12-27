@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "tools": {
+    "gcc": {
+      "name": "C/C++ (GCC & GDB)",
+      "detect": {
+        "binary": "gcc",
+        "version_args": ["--version"],
+        "version_regex": "(\\d+\\.\\d+(?:\\.\\d+)?)",
+        "fallback_paths": {
+          "windows": ["C:\\msys64\\ucrt64\\bin\\gcc.exe"]
+        },
+        "reject_path_substrings": []
+      },
+      "windows": {
+        "steps": [
+          {
+            "label": "Install MSYS2 shell",
+            "command": [
+              "winget", "install", "--id", "MSYS2.MSYS2",
+              "--exact", "--source", "winget",
+              "--accept-source-agreements", "--accept-package-agreements", "--silent"
+            ]
+          },
+          {
+            "label": "Update MSYS2 package databases",
+            "command": [
+              "C:\\msys64\\usr\\bin\\bash.exe", "-lc",
+              "pacman -Syu --noconfirm"
+            ]
+          },
+          {
+            "label": "Install MinGW-w64 UCRT64 GCC & GDB and update PATH",
+            "command": [
+              "C:\\msys64\\usr\\bin\\bash.exe", "-lc",
+              "pacman -S --needed --noconfirm mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-gdb"
+            ],
+            "env_add_path": ["C:\\msys64\\ucrt64\\bin"]
+          }
+        ]
+      },
+      "macos": {
+        "steps": [
+          {
+            "label": "Install GCC via Homebrew",
+            "command": ["brew", "install", "gcc"]
+          }
+        ]
+      },
+      "linux": {
+        "apt": ["apt-get", "install", "-y", "build-essential", "gdb"],
+        "dnf": ["dnf", "install", "-y", "gcc", "gcc-c++", "gdb"],
+        "pacman": ["pacman", "-S", "--needed", "--noconfirm", "base-devel", "gdb"]
+      }
+    },
+    "java": {
+      "name": "Java (Eclipse Temurin JDK 21)",
+      "detect": {
+        "binary": "javac",
+        "version_args": ["-version"],
+        "version_regex": "(\\d+\\.\\d+(?:\\.\\d+)?)",
+        "fallback_paths": {
+          "windows": []
+        },
+        "reject_path_substrings": []
+      },
+      "windows": {
+        "steps": [
+          {
+            "label": "Install Eclipse Temurin JDK 21",
+            "command": [
+              "winget", "install", "--id", "EclipseAdoptium.Temurin.21.JDK",
+              "--exact", "--source", "winget",
+              "--accept-source-agreements", "--accept-package-agreements", "--silent"
+            ]
+          }
+        ],
+        "post_install_java_home": true
+      },
+      "macos": {
+        "steps": [
+          {
+            "label": "Install OpenJDK 21 via Homebrew",
+            "command": ["brew", "install", "openjdk@21"]
+          }
+        ]
+      },
+      "linux": {
+        "apt": ["apt-get", "install", "-y", "openjdk-21-jdk"],
+        "dnf": ["dnf", "install", "-y", "java-21-openjdk-devel"],
+        "pacman": ["pacman", "-S", "--needed", "--noconfirm", "jdk21-openjdk"]
+      }
+    },
+    "python": {
+      "name": "Python 3.12",
+      "detect": {
+        "binary": "python",
+        "version_args": ["--version"],
+        "version_regex": "(\\d+\\.\\d+(?:\\.\\d+)?)",
+        "fallback_paths": {
+          "windows": []
+        },
+        "reject_path_substrings": ["WindowsApps", "msys64"]
+      },
+      "windows": {
+        "steps": [
+          {
+            "label": "Install Python 3.12",
+            "command": [
+              "winget", "install", "--id", "Python.Python.3.12",
+              "--exact", "--source", "winget",
+              "--accept-source-agreements", "--accept-package-agreements", "--silent"
+            ]
+          }
+        ]
+      },
+      "macos": {
+        "steps": [
+          {
+            "label": "Install Python 3.12 via Homebrew",
+            "command": ["brew", "install", "python@3.12"]
+          }
+        ]
+      },
+      "linux": {
+        "apt": ["apt-get", "install", "-y", "python3", "python3-pip", "python3-venv"],
+        "dnf": ["dnf", "install", "-y", "python3", "python3-pip"],
+        "pacman": ["pacman", "-S", "--needed", "--noconfirm", "python", "python-pip"]
+      }
+    },
+    "git": {
+      "name": "Git",
+      "detect": {
+        "binary": "git",
+        "version_args": ["--version"],
+        "version_regex": "(\\d+\\.\\d+(?:\\.\\d+)?)",
+        "fallback_paths": {
+          "windows": ["C:\\Program Files\\Git\\cmd\\git.exe"]
+        },
+        "reject_path_substrings": []
+      },
+      "windows": {
+        "steps": [
+          {
+            "label": "Install Git",
+            "command": [
+              "winget", "install", "--id", "Git.Git",
+              "--exact", "--source", "winget",
+              "--accept-source-agreements", "--accept-package-agreements", "--silent"
+            ]
+          }
+        ]
+      },
+      "macos": {
+        "steps": [
+          {
+            "label": "Install Git via Homebrew",
+            "command": ["brew", "install", "git"]
+          }
+        ]
+      },
+      "linux": {
+        "apt": ["apt-get", "install", "-y", "git"],
+        "dnf": ["dnf", "install", "-y", "git"],
+        "pacman": ["pacman", "-S", "--needed", "--noconfirm", "git"]
+      }
+    },
+    "vscode": {
+      "name": "Visual Studio Code",
+      "detect": {
+        "binary": "code",
+        "version_args": ["--version"],
+        "version_regex": "(\\d+\\.\\d+(?:\\.\\d+)?)",
+        "fallback_paths": {
+          "windows": []
+        },
+        "reject_path_substrings": []
+      },
+      "windows": {
+        "steps": [
+          {
+            "label": "Install Visual Studio Code",
+            "command": [
+              "winget", "install", "--id", "Microsoft.VisualStudioCode",
+              "--exact", "--source", "winget",
+              "--accept-source-agreements", "--accept-package-agreements", "--silent"
+            ]
+          }
+        ]
+      },
+      "macos": {
+        "steps": [
+          {
+            "label": "Install Visual Studio Code via Homebrew",
+            "command": ["brew", "install", "--cask", "visual-studio-code"]
+          }
+        ]
+      },
+      "linux": {
+        "apt": ["apt-get", "install", "-y", "code"],
+        "dnf": ["dnf", "install", "-y", "code"],
+        "pacman": ["pacman", "-S", "--needed", "--noconfirm", "code"]
+      }
+    }
+  },
+  "presets": {
+    "college_starter": {
+      "name": "College Starter (C/C++ + Java + Python + Git + VS Code)",
+      "tools": ["gcc", "java", "python", "git", "vscode"],
+      "vscode_extensions": [
+        "ms-vscode.cpptools",
+        "vscjava.vscode-java-pack",
+        "ms-python.python",
+        "formulahendry.code-runner"
+      ],
+      "notes": [
+        "On Windows, Python 3.12 is placed above MSYS2 in PATH so C tools never hijack python.",
+        "Restart VS Code or open a fresh terminal after installation so PATH updates apply."
+      ],
+      "learning_links": []
+    },
+    "c_cpp": {
+      "name": "C / C++ Pack",
+      "tools": ["gcc", "git", "vscode"],
+      "vscode_extensions": ["ms-vscode.cpptools", "formulahendry.code-runner"],
+      "notes": ["Uses MSYS2 UCRT64 GCC & GDB on Windows."],
+      "learning_links": []
+    },
+    "java": {
+      "name": "Java Pack",
+      "tools": ["java", "git", "vscode"],
+      "vscode_extensions": ["vscjava.vscode-java-pack", "formulahendry.code-runner"],
+      "notes": ["JAVA_HOME is detected dynamically after JDK installation."],
+      "learning_links": []
+    },
+    "python": {
+      "name": "Python Pack",
+      "tools": ["python", "git", "vscode"],
+      "vscode_extensions": ["ms-python.python", "formulahendry.code-runner"],
+      "notes": ["Flags WindowsApps Store alias and MSYS2 Python conflicts automatically."],
+      "learning_links": []
+    }
+  }
+}
